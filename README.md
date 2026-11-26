@@ -8,12 +8,12 @@
 [![Cedar](https://img.shields.io/badge/Cedar%20Policies-4F46E5?style=for-the-badge&logo=security&logoColor=white)](https://www.cedarpolicy.org/)
 [![CloudWatch](https://img.shields.io/badge/CloudWatch-FF4F00?style=for-the-badge&logo=amazon-cloudwatch&logoColor=white)](https://aws.amazon.com/cloudwatch/)
 
----
 
 ## Objective
+
 The primary objective of this project is to implement, secure, govern, and optimize an enterprise-grade AI Agent environment using **Amazon Bedrock AgentCore** managed service. Rather than treating GenAI as a standalone chatbot demo, this project demonstrates a robust end-to-end engineering pipeline required to transition an AI agent from local prototyping to a secure, governed, and optimized production environment.
 
-Key educational and technical areas covered include:
+Key technical areas covered include:
 * **Agent Anatomy & Custom Tool Orchestration** using the **Strands** framework.
 * **Stateful Multi-Session Memory** across underlying microVM recycles using semantic and summarization strategies.
 * **Enterprise Tool Scaling** via secure Gateways wrapping AWS Lambda behind natural language schemas.
@@ -23,9 +23,9 @@ Key educational and technical areas covered include:
 * **Zero-Code Declarative Orchestration** with AgentCore Harness and Human-in-the-Loop (HITL) approval gates.
 * **Data-Driven Telemetry & A/B Canary Deployments** to evaluate optimized prompts on live production traffic with statistical significance.
 
----
 
 ## Business Problem 
+
 ### **Apex SmartTech Customer Support**
 **Apex SmartTech** is a rapidly growing consumer electronics enterprise selling smartwatches, laptops, and smartphones. To keep pace with massive order volumes, they must automate their customer support operations. However, a basic chatbot is insufficient due to severe business and compliance challenges:
 1. **Context Fragmentation**: Returning customers find themselves repeating their preferences and order histories during follow-ups because standard LLM API calls are stateless.
@@ -41,9 +41,10 @@ By building on **Amazon Bedrock AgentCore**, Apex SmartTech establishes:
 * A **low-code back-office Order Research Specialist** that handles complex cross-product comparisons, creates Excel reports, and escalates higher-value refunds to human managers via a secure Human-in-the-Loop approval script.
 * An **A/B testing infrastructure** to run 80/20 canary tests comparing system prompts, ensuring that telemetry-derived optimizations are statistically validated before full rollout.
 
----
 
 ## Key Features
+
+
 * **Stateless Local Prototyping to Stateful Cloud Runtime**: Scaffolded via the `agent-core` CLI, moving seamlessly from local testing under `agentcore dev` to Fargate/microVM runtime in the cloud.
 * **Dual-Strategy Shared Memory**: Implements both **Semantic memory** (stores declarative facts, preferences, and details) and **Summarization memory** (retains conversation arc summaries) persisting across agent microVM recycles.
 * **MCP-Compatible Secure Gateway**: Wraps legacy serverless AWS Lambdas inside a natural language tool schema, routing requests securely via gateway OAuth egress.
@@ -55,9 +56,9 @@ By building on **Amazon Bedrock AgentCore**, Apex SmartTech establishes:
 * **Human-In-The-Loop (HITL)**: Interrupts reasoning traces for expensive transactions, requesting explicit manager approval via AWS SDK (boto3) before resuming execution.
 * **Continuous Prompt Optimization & A/B Testing**: Pulls trace telemetry from CloudWatch to auto-recommend optimized prompts, packaging them into control/treatment config bundles to split live traffic 80/20 and calculate statistical p-value significance.
 
----
 
 ## Technology Stack
+
 * **Foundation Models**: Anthropic Claude 4.6 Sonnet (configured in `load.py`), Amazon Nova (cheaper, high-speed model configured in `harness.json`).
 * **Generative AI Orchestration**: Amazon Bedrock AgentCore, Strands Framework.
 * **Compute & Backends**: AWS Lambda (Warranty Check & Process Refund services), MCP (Model Context Protocol) Clients (EXA.AI Web Search engine).
@@ -67,7 +68,6 @@ By building on **Amazon Bedrock AgentCore**, Apex SmartTech establishes:
 * **Frontend Frameworks**: Python Flask web server, HTML5 / CSS3 / JavaScript.
 * **Developer Tooling**: Python 3.12, Node.js v22+, AWS CDK, boto3 (AWS SDK for Python).
 
----
 
 ## Implementation Summary
 
@@ -81,17 +81,19 @@ agentcore create --name customer-support --framework strands --provider bedrock
 * Connected the **mcp.exa.ia MCP client** to enable live web-search capabilities for real-time troubleshooting.
 * Tested the agent locally via `agentcore dev` to verify the accuracy of the local knowledge integration.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/8d5b08cb8914c001b5e9e1b499d8b413.png">
-  <figcaption style="text-align: center;">Initial architecture</figcaption>
-</figure>
+  <br>
+  Initial architecture
+</p>
 
 * Deployed the prototype to the cloud using `agentcore deploy`, creating an active production endpoint.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/df3cce543782cd42ba5eedbe7f467595.png">
-  <figcaption style="text-align: center;">Architecture after deployment </figcaption>
-</figure>
+  <br>
+  Architecture after deployment
+</p>
 
 
 ### **Part 2: State-Preserving Multi-Session Memory**
@@ -105,10 +107,11 @@ agentcore add memory
 * Allowed Bedrock to inject the session context by including the `Amazon-Bedrock-AgentCore-User-ID` header inside the allowlist.
 * Deployed the stateful agent (Version 2). Verified that the agent successfully remembered customer preferences (e.g., Sara preferring email updates) even when sessions were recycled across microVM lifecycles.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/ae6bc4fe3b3a960dce0cda9f6b8bfcd5.png">
-  <figcaption style="text-align: center;">Architecture after adding memory </figcaption>
-</figure>
+  <br>
+  Architecture after adding memory
+</p>
 
 
 ### **Part 3: Scale via Secure Enterprise Gateway**
@@ -117,17 +120,19 @@ agentcore add memory
 * Registered the **Warranty Check AWS Lambda function** as an active gateway target.
 * Wired the gateway client (`client.py`) and updated `main.py` to route queries through the newly secured Gateway.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/eddf1114694edd35165cb9184c246314.png">
-  <figcaption style="text-align: center;">Tool usage validation</figcaption>
-</figure>
+  <br>
+  Tool usage validation
+</p>
 
 * Deployed Version 3. Validated that the agent successfully query-resolved a product warranty (e.g., for a smartwatch or laptop) by routing requests through the Gateway to the live Lambda function.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/7753b5be404d2cb6b8c28c814081fbd5.png">
-  <figcaption style="text-align: center;">Lambda as a tool</figcaption>
-</figure>
+  <br>
+  Lambda as a tool
+</p>
 
 
 
@@ -139,10 +144,11 @@ agentcore add memory
 * Deployed Version 4, validating that unauthenticated requests (missing JWT tokens) were strictly blocked.
 * Extracted traces via CLI (`agentcore traces`), downloaded tracing reports as `trace.json`, and filtered CloudWatch Logs for warranty and error trends.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/15f7eab90abd17d70b106e5d6778e592.png">
-  <figcaption style="text-align: center;">Authentication and observability  implementation </figcaption>
-</figure>
+  <br>
+  Authentication and observability implementation
+</p>
 
 
 ### **Part 5: Continuous Online Evaluation**
@@ -166,10 +172,11 @@ agentcore run eval \
 ```
 * Monitored the evaluation dashboard inside CloudWatch to inspect verbose evaluation telemetry, ensuring response quality remained above established thresholds.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/e14cfc29a9909ad69f99aab191b8ef54.png">
-  <figcaption style="text-align: center;">Architecture with continuous evaluation implemented </figcaption>
-</figure>
+  <br>
+  Architecture with continuous evaluation implemented
+</p>
 
 ### **Part 6: Full-Stack Web Interface Integration**
 * Developed a Python **Flask web application** (`app.py`) incorporating Cognito OIDC authorization flows.
@@ -177,10 +184,11 @@ agentcore run eval \
 * Linked Cognito login credentials to retrieve secure JWT tokens.
 * Connected the browser chat window directly to the Bedrock AgentCore REST endpoints by appending JWT bearer headers, enabling real-time, authenticated UI interactions.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/1aacd4f9e03464e4388597de2d8e84f7.png">
-  <figcaption style="text-align: center;">Chat interface implementation </figcaption>
-</figure>
+  <br>
+  Chat interface implementation
+</p>
 
 ### **Part 7: Governance with Cedar Policies**
 * Initialized policy engine specifications inside `agentcore.json`.
@@ -190,49 +198,55 @@ agentcore run eval \
  * *Rule 2*: Forbid any refund request where the reason is not explicitly marked as "defective".
 * Deployed Version 6. Verified that the Cedar engine successfully blocked a $500 refund query and auto-rejected non-defective refund claims.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/da11841df02fb65ef3d12707d1c47c0f.png">
-  <figcaption style="text-align: center;">Cedar policies testing</figcaption>
-</figure>
+  <br>
+  Cedar policies testing
+</p>
 
 * Wired **Sensitive Guardrails** to prevent critical PII (e.g., email addresses) from leaking into LLM system logs.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/41e62b5b921c40618d0854c52f2a4fac.png">
-  <figcaption style="text-align: center;">Cedar policies implementation architecture</figcaption>
-</figure>
+  <br>
+  Cedar policies implementation architecture
+</p>
 
 ### **Part 8: Zero-Code Harness Agent & Human-in-the-Loop**
 * Built a secondary specialist (the **Order Research Specialist**) using the zero-code **AgentCore Harness**.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/232d305a9eb23f6aafba42007ca47529.png">
-  <figcaption style="text-align: center;">Harness Agent architecture </figcaption>
-</figure>
+  <br>
+  Harness Agent architecture
+</p>
 
 * Configured the agent declaratively inside `harness.json`, specifying the system persona, Amazon Nova model, and target tool connections.
 * Connected the Harness to the existing secure Gateway, inheriting existing Cedar policies and tools.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/2c9c87103401bcd1cd38dabaea625d2f.png">
-  <figcaption style="text-align: center;">Cedar policies inheritance</figcaption>
-</figure>
+  <br>
+  Cedar policies inheritance
+</p>
 
 * Configured gateway egress OAuth credentials (`credentials` config) for machine-to-machine authentication.
 * Designed an **inline Human-in-the-Loop (HITL)** function to pause execution for high-value refunds, prompting a human manager for manual approval.
 * Developed a `boto3` script to invoke the Harness, capture tool requests, await approval input, and resume execution on AWS Bedrock.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/c5ae5d8176bf8a1392ee3c0cae662b31.png">
-  <figcaption style="text-align: center;">HITL testing</figcaption>
-</figure>
+  <br>
+  HITL testing
+</p>
 
 * Expanded agent skills by importing an **Anthropic Excel Skill** to compile and output formatted warranty comparison reports.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/a6946fba54c3214b4ae84793971cf987.png">
-  <figcaption style="text-align: center;">Added Excel Skill</figcaption>
-</figure>
+  <br>
+  Added Excel Skill
+</p>
 
 
 ### **Part 9: Trace-Driven A/B Canary Deployments**
@@ -243,10 +257,11 @@ agentcore run eval \
 * Executed a automated load generator script sending back-and-forth prompt iterations to gather telemetry.
 * Queried statistical evaluation reports to verify the treatment outperformed control with high statistical confidence ($p$-value $< 0.05$), subsequently promoting the optimized configuration to full production.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/7df1cd5df8989e96c5aad68fd35a6aca.png">
-  <figcaption style="text-align: center;">Statistical report of A/B testing</figcaption>
-</figure>
+  <br>
+  Statistical report of A/B testing
+</p>
 
 ---
 
@@ -264,10 +279,11 @@ agentcore dev
 * *Test Prompt (Multi-Tool Query)*: `"I bought product 001 and want to return it under the standard smartwatch policy. What do I do?"`
 * *Verification*: Verify the model concurrently invokes `get_product_info` and `get_return_policy` within a single reasoning loop.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/4343cee966023e4cc39145da0fa9690f.png">
-  <figcaption style="text-align: center;">Local Agent testing</figcaption>
-</figure>
+  <br>
+  Local Agent testing
+</p>
 
 ### **2. Cloud Deployment & Active Endpoint Check**
 Compile local code structures and deploy them directly to AWS Fargate/microVM resources:
@@ -279,10 +295,11 @@ Verify the status, active version, target AWS accounts, and Amazon Resource Name
 agentcore status
 ```
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/592efef7032aa91ac3d4e796baa0e115.png">
-  <figcaption style="text-align: center;">Agent deployment</figcaption>
-</figure>
+  <br>
+  Agent deployment
+</p>
 
 
 
@@ -298,10 +315,11 @@ agentcore invoke --session-id sess-002 --user-id sara --message "What are my pre
 ```
  * *Verification*: The agent must output that she prefers email updates, proving persistent memory retrieval.
 
-<figure>
+<p align="center">
   <img src="https://i.gyazo.com/684d9730efebb1aabbf109361ea1be2e.png">
-  <figcaption style="text-align: center;">Memory persistence </figcaption>
-</figure>
+  <br>
+  Memory persistence
+</p>
 
 
 ### **4. Security Validation (Cognito JWT Authorization)**
@@ -320,10 +338,11 @@ agentcore invoke "What's the return policy for electronics?" \
 ```
  * *Expected Response*: Successful resolution of the policy.
 
- <figure>
+<p align="center">
   <img src="https://i.gyazo.com/2cf55b4acd0906c6e61846c9ff98e4e0.png">
-  <figcaption style="text-align: center;">Securing runtime with JWT</figcaption>
-</figure>
+  <br>
+  Securing runtime with JWT
+</p>
 
 ### **5. Cedar Policy Engine Verification**
 Test strict governance parameters:
@@ -353,9 +372,8 @@ Analyze online evaluator history to inspect goal success ratings:
 agentcore evaluate --built_in goal_success_rate correctness --history
 ```
 
----
 
-## Key Learnings
+## Takeaways
 
 1. **Memory is the bridge Between a Demo and a Product**: Traditional LLM wrapper pipelines are completely stateless. By isolating short-term session variables from long-term shared Semantic/Summarization memory spaces, AgentCore enables a highly personalized customer experience that persists across backend VM recycles.
 2. **Decouple Governance from Agent Logic**: Embedding rules directly within LLM system prompts is highly unreliable and prone to prompt injection. Utilizing Cedar Policies decouples safety rules and spending limits from model logic, allowing compliance teams to define deterministic boundaries that are evaluated at the gateway level.
